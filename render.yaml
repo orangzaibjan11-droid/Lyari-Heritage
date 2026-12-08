@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: lyari-heritage
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: LYARI_HIDE_DEMO_CREDS
+        value: "1"
+      - key: LYARI_SECRET_KEY
+        generateValue: true
